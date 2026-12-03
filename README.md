@@ -24,6 +24,22 @@ yarn run dev
 
 To build the static site into `dist/`, run `yarn run build`.
 
+## Export Markdown as Document
+
+Use the `render.py` script to convert a single Markdown file to HTML.
+
+### Prerequisites
+
+Install [pandoc](https://pandoc.org) and make sure it is available in your `PATH`.
+
+### Usage
+
+```bash
+python ./scripts/render.py ./FILE.md
+```
+
+The script writes `FILE.html` next to the Markdown file. Use `-o` to specify a different output path.
+
 ## Export Diff as Document
 
 Use the `diff.py` script to generate an HTML document highlighting the differences between two Markdown files. The script first converts both files to HTML using `pandoc` and then compares them with `wdiff`. Additions are highlighted in green, while deletions are highlighted in red.
@@ -38,7 +54,7 @@ The following tools must be installed and available in your `PATH`:
 ### Usage
 
 ```bash
-python diff.py ./OLD.md ./NEW.md
+python ./scripts/diff.py ./OLD.md ./NEW.md
 ```
 
 The generated HTML file can be opened in any web browser and printed or exported as a PDF.
